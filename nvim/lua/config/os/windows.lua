@@ -1,0 +1,2 @@
+-- Windows-only options. Loaded from config/options.lua.
+-- The shell (Git Bash) is set from lua/user/settings.lua.

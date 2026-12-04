@@ -4,22 +4,23 @@ local PRESET_FILE = ".debug-presets.json"
 local STOP_WAIT_MS = 2000
 local OPENOCD_LOG = vim.fs.joinpath(vim.fn.stdpath("state"), "openocd.log")
 
--- The DAP mode of GDB needs Python. The Arm GDB build needs Python 3.8 (python38.dll).
--- Only the GDB process gets this Python. Other tools in Neovim keep the default Python.
-local GDB_PYTHON_HOME = vim.fs.joinpath(vim.env.LOCALAPPDATA, "Programs", "Python", "Python38")
+local platform = require("user.platform")
+local settings = require("user.settings").cortex
 
+-- The DAP mode of GDB needs Python. The Arm GDB build for Windows needs Python 3.8 (python38.dll),
+-- set by settings.cortex.gdb_python_home. Only the GDB process gets this Python.
+-- Other tools in Neovim keep the default Python.
 local function gdb_env()
-  local env = {}
-  for key, value in pairs(vim.fn.environ()) do
-    if not key:find("=", 1, true) then
-      if key:lower() == "path" then
-        value = GDB_PYTHON_HOME .. ";" .. value
-      end
-      table.insert(env, key .. "=" .. value)
-    end
+  local home = settings.gdb_python_home
+  if not home then
+    return nil -- inherit Neovim's environment
   end
-  table.insert(env, "PYTHONHOME=" .. GDB_PYTHON_HOME)
-  return env
+  return platform.env_list({ PYTHONHOME = home }, { home })
+end
+
+local function gdb_command()
+  local candidates = type(settings.gdb) == "table" and settings.gdb or { settings.gdb }
+  return platform.find_executable(candidates) or candidates[1]
 end
 
 local server_job = nil
@@ -72,9 +73,9 @@ local function resolve_preset(name)
   end
 
   local cfg = vim.tbl_extend("force", {
-    interface = "interface/stlink.cfg",
-    target = "target/stm32f4x.cfg",
-    port = 3333,
+    interface = settings.interface,
+    target = settings.target,
+    port = settings.port,
     connect_under_reset = false,
   }, data.defaults or {}, preset)
 
@@ -245,7 +246,7 @@ return {
 
       dap.adapters.gdb = {
         type = "executable",
-        command = "arm-none-eabi-gdb-py",
+        command = gdb_command(),
         args = { "--interpreter=dap", "--eval-command", "set print pretty on" },
         options = { env = gdb_env() },
       }

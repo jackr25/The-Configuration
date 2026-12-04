@@ -6,3 +6,7 @@ debug
 foo.*
 *.log
 data
+
+# Per-machine overrides (see lua/user/local.example.lua)
+lua/user/local.lua
+lua/plugins/local/

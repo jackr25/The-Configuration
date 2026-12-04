@@ -1,4 +1,6 @@
-# dotfiles (Windows: work laptop + home desktop)
+# The Configuration
+
+One set of keybinds and configs across Windows, Linux/WSL and (later) macOS, mirroring Omarchy.
 
 Keyboard-first setup: Colemak in the keyboard (Windows stays US QWERTY), GlazeWM driven by a
 WM key (Ctrl+Alt+Win), and Neovim (LazyVim) as the editor.
@@ -8,17 +10,26 @@ WM key (Ctrl+Alt+Win), and Neovim (LazyVim) as the editor.
 | Path | Goes to | What |
 |---|---|---|
 | `glazewm/config.yaml` | `%USERPROFILE%\.glzr\glazewm\config.yaml` | GlazeWM: WM-key binds mirroring Omarchy, 10px gaps, hidden title bars, 90% unfocused |
-| `nvim/` | `%LOCALAPPDATA%\nvim` (whole folder) | LazyVim config. `lazyvim.json` = enabled extras, `lazy-lock.json` = pinned plugin versions |
+| `nvim/` | `%LOCALAPPDATA%\nvim` (Windows), `~/.config/nvim` (Linux, WSL, macOS) | LazyVim config, same on every OS. See [nvim/README.md](nvim/README.md) |
 | `nvim/lua/config/keymaps.lua` | | Arrow-key versions of hjkl binds; Enter between brackets opens an indented line |
-| `nvim/lua/config/options.lua` | | No format-on-save; Git Bash as the shell (found from git.exe, no hard-coded user path) |
+| `nvim/lua/config/options.lua` | | No format-on-save; Git Bash as the shell on Windows, `$SHELL` elsewhere |
+| `nvim/lua/user/` | | OS detection and per-machine settings (`local.lua`, gitignored) |
 | `nvim/lua/plugins/embedded.lua` | | clangd for GCC/cross toolchains, finds `cmake-build-*`/`build*` databases; treesitter for devicetree/Kconfig |
 | `nvim/lua/plugins/dap-cortex.lua` | | Cortex-M debugging: `:DebugFlash`, `:DebugAttach`, `:DebugFlashAttach`, `:DebugStop` via OpenOCD + GDB DAP |
-| `clangd/config.yaml` | `%LOCALAPPDATA%\clangd\config.yaml` | Strips GCC-only flags clangd rejects |
+| `clangd/config.yaml` | `%LOCALAPPDATA%\clangd\config.yaml`, `~/.config/clangd/` (Linux), `~/Library/Preferences/clangd/` (macOS) | Strips GCC-only flags clangd rejects |
 | `kanata/kanata.kbd` | next to `kanata_windows_wintercept_x64.exe` | Laptop built-in keyboard only: Colemak, Caps = Esc/Nav, WM on left Alt |
 | `keyboards/go60-colemak-wm.json` | MoErgo Layout Editor | Go60 layout (import + flash) |
 | `keyboards/q13-colemak-wm.json` | Keychron Launcher | Q13 Ultra layout (Mac/Win switch = Omarchy/Windows) |
 
 ## Setup
+
+Linux, WSL, macOS:
+
+```sh
+./install.sh               # links nvim and clangd configs
+```
+
+Windows:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass -Force

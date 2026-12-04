@@ -1,4 +1,4 @@
-# clangd user config: %LOCALAPPDATA%\clangd\config.yaml
+# clangd user config: %LOCALAPPDATA%\clangd\ (Windows), ~/.config/clangd/ (Linux), ~/Library/Preferences/clangd/ (macOS)
 # Strips GCC-only flags clangd doesn't understand (cross-compilers, ESP32/Xtensa).
 CompileFlags:
   Remove:

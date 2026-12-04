@@ -14,13 +14,19 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+local spec = {
+  -- add LazyVim and import its plugins
+  { "LazyVim/LazyVim", import = "lazyvim.plugins" },
+  -- shared plugin specs, one file per area (embedded.lua, dap-cortex.lua, ...)
+  { import = "plugins" },
+}
+-- Plugins for this machine only: lua/plugins/local/*.lua (gitignored).
+if vim.uv.fs_stat(vim.fn.stdpath("config") .. "/lua/plugins/local") then
+  table.insert(spec, { import = "plugins.local" })
+end
+
 require("lazy").setup({
-  spec = {
-    -- add LazyVim and import its plugins
-    { "LazyVim/LazyVim", import = "lazyvim.plugins" },
-    -- import/override with your plugins
-    { import = "plugins" },
-  },
+  spec = spec,
   defaults = {
     -- By default, only LazyVim plugins will be lazy-loaded. Your custom plugins will load during startup.
     -- If you know what you're doing, you can set this to `true` to have all your custom plugins lazy-loaded by default.

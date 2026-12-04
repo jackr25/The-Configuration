@@ -1,0 +1,2 @@
+-- Linux-only options (not WSL; see wsl.lua). Loaded from config/options.lua.
+-- Clipboard: Neovim picks wl-copy (Wayland) or xclip/xsel (X11) by itself. Install one of them.
