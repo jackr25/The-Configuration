@@ -65,6 +65,9 @@ if (-not $SkipApps) { Install-Apps }
 # GlazeWM
 Link-Config 'glazewm\config.yaml' "$HOME\.glzr\glazewm\config.yaml"
 
+# Zebar
+Link-Config 'zebar\settings.json' "$HOME\.glzr\zebar\settings.json"
+
 # clangd
 Link-Config 'clangd\config.yaml' "$env:LOCALAPPDATA\clangd\config.yaml"
 

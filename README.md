@@ -10,6 +10,7 @@ WM key (Ctrl+Alt+Win), and Neovim (LazyVim) as the editor.
 | Path | Goes to | What |
 |---|---|---|
 | `glazewm/config.yaml` | `%USERPROFILE%\.glzr\glazewm\config.yaml` | GlazeWM: WM-key binds mirroring Omarchy, 10px gaps, hidden title bars, 90% unfocused |
+| `zebar/settings.json` | `%USERPROFILE%\.glzr\zebar\settings.json` | Zebar: starts the `y4m3.tokyo-silence` bar (26px, docked top). Install the pack from the Zebar marketplace first |
 | `nvim/` | `%LOCALAPPDATA%\nvim` (Windows), `~/.config/nvim` (Linux, WSL, macOS) | LazyVim config, same on every OS. See [nvim/README.md](nvim/README.md) |
 | `nvim/lua/config/keymaps.lua` | | Arrow-key versions of hjkl binds; Enter between brackets opens an indented line |
 | `nvim/lua/config/options.lua` | | No format-on-save; Git Bash as the shell on Windows, `$SHELL` elsewhere |

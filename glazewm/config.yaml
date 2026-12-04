@@ -22,7 +22,8 @@ gaps:
   # Defaults are 20px inner, 60/20/20/20 outer. Tightened:
   inner_gap: '10px'
   outer_gap:
-    top: '50px'
+    # Zebar bar is 26px tall, so 36px leaves a 10px gap below it.
+    top: '36px'
     right: '10px'
     bottom: '10px'
     left: '10px'
