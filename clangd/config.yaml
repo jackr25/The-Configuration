@@ -1,0 +1,14 @@
+# clangd user config: %LOCALAPPDATA%\clangd\config.yaml
+# Strips GCC-only flags clangd doesn't understand (cross-compilers, ESP32/Xtensa).
+CompileFlags:
+  Remove:
+    - -fstrict-volatile-bitfields
+    - -fno-tree-switch-conversion
+    - -mlongcalls
+    - -mtext-section-literals
+    - -fno-shrink-wrap
+    - -mno-target-align
+    - -fno-reorder-functions
+    - -fanalyzer
+Diagnostics:
+  UnusedIncludes: None

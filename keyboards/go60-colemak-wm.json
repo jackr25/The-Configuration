@@ -1,0 +1,6783 @@
+{
+  "version": 1,
+  "keyboard": "go60",
+  "firmware_api_version": "1",
+  "locale": "en-US",
+  "uuid": "19cc1747-9104-4d26-b5fa-0acd40740826",
+  "parent_uuid": "4b68a747-43e4-4c59-914b-9ff9f2382e5e",
+  "unlisted": false,
+  "date": 1796138421,
+  "creator": "jackr25",
+  "title": "Minimal Key Hold Strain - Colemak + WM ",
+  "notes": "ADAPTED VERSION\n\u2022 Windows reserves Ctrl+Alt+Shift+Win (Office key). Run hyperenable or OfficeKeyFix at login so WM+Shift binds reach GlazeWM.\n\u2022 Base layer converted from Colemak-DH to traditional Colemak (G, D, H, V, B, M restored). Comma/semicolon stay in JGaddis's positions so the inverted-T arrows still work.\n\u2022 Set every OS to plain US QWERTY. Colemak lives in the firmware.\n\u2022 Thumbs: left = Space \u00b7 Ctrl \u00b7 WM, right = Enter/Nav \u00b7 Shift \u00b7 Backspace. Bottom-left key = Numpad.\n\u2022 WM key (left thumb): HOLD = Ctrl+Alt+Win (GlazeWM / AeroSpace modifier), TAP = sticky Win.\n\u2022 Enter/Nav (right thumb): tap = Enter, hold = Nav, tap-then-hold = repeating Enter.\n\u2022 Single Shift (right thumb): sticky Shift makes the second one unnecessary. The freed left thumb is Ctrl; the old Ctrl corner stays as a backup.\n\u2022 Combos: \u2190 \u2193 \u2192 = launcher (Ctrl+Alt+Win+Space; Super+Space in Omarchy mode). Left-hand Enter (Numpad+Alt+Tab) kept. Space+Ctrl = left click. Removed: cut/copy/paste, Esc, both-Shifts Caps layer, and Space+Shift sticky Ctrl combos.\n\u2022 New layer 1 'Omarchy' (toggle: hold Magic + O). When on, the WM key becomes plain Super (hold = Super, tap = sticky Super), so Omarchy's stock binds work.\n\u2022 The old sticky Hyper combo (moved to M + Up) is now sticky WM: Ctrl+Alt+Win on base, Super in Omarchy mode.\n\u2022 Base-only combos (F-keys, tab switchers) also enabled on the Omarchy layer. All layer numbers below layer 1 shifted by +1.\n\nORIGINAL NOTES (layer numbers below refer to the original layout)\nAn efficient and low strain keymap based on my long running keymaps for redox and dactyl manuform here: https://github.com/jeffgaddis/redox_combo_keymap/tree/main\n\nYou should find this to be both beginner friendly and advanced in efficiency features that you can slowly learn. Just make sure to read these notes, especially about the arrow key combos. \n\nThis version does not require PR36, I prefer the RGB version but it is a little more work to setup.\n\nThis layout has passed through many variations for the Go60 and I would say that it is now matured and will only have minor tweaks going forward.\n\nHere are some highlights of features and differences from the common layouts:\n\n\u2022 No Home Row Mods, this uses sticky keys instead with code added to make it nearly identical to one shot mods in QMK\n  - This prevents HRM accidental inputs and eliminates strain from holding down keys\n  - Code added to limit sticky keys to next key press only to prevent issues like shifting multiple letters (this is default in QMK).\n  - A hold tap is used (sh_tap) instead of default sticky keys because there are issues with the key being stuck too long like in a shift click (this now behaves like QMK one shot mods)\n\u2022 Layers use the sticky feature and the primary actions are mapped to the opposite hand \n  - A toggle combo is available and it is intentionally set to the opposite side to support use with 1 hand on its primary side (ex. you can type a pin code without using the left hand)\n\u2022 The numpad is moved to the home columns and the layout should be familiar (go60 default moves it left 1 column)\n  - The positions of /, *, and some other keys are changed from standard 10 key for better efficiency with more keys available\n  - It avoids the numpad version of numbers so that you do not have to remember to toggle num lock\n\u2022 Inverted T arrow keys are available at the cost of changing the comma position. I think this is worth learning and moving the comma to this position is also done in layouts like Gallium.\n  - The Navigation layer also works great for excel with shift and ctrl in the home row\n\u2022 The ENTER key is a combo of the 3 arrows (left, down, right) and home/end are combos of 2 arrows (down + left/right)\n\u2022 Shift is available symmetrically on both hands and many keys that strain the pinky finger have alternate options with better positions \n\u2022 You can lock to a layer with 1 hand with a combo (same primary side instead of opposite)\n\u2022 The mouse scroll speed is significantly reduced and the left click combo is available on the base layer to make click and drag easier\n\n\nLAYER GUIDE\n\nLayer 0\n\u2022 This uses Colemak-DH but you could obviously swap that with whatever you prefer. I think this layout is the best starting point if you want to stop using QWERTY\n  - I have modified the Colemak-DH layout to support inverted T arrows by moving , and ; and \\ (you can revert and use the combo for down arrow + , if you prefer)\n\u2022 The dash/underscore key is moved to a better position since it is used so frequently and to align with the numpad layer\n\u2022 The CTRL GUI and ALT modifiers are moved to the standard keyboard positions. There are other shortcuts for common uses of these keys and I found the default MoErgo positions to be awkward\n\u2022 Shift is added symmetrically to allow it to always be pressed by the opposite hand to reduce strain and increase speed\n\u2022 Tab is swapped with backspace/delete due to it's frequency of use\n\u2022 Space and Backspace are moved to opposite hands and placed on the 1st thumb keys. I find this to be more natural and these are probably the most used keys so take good positions\n\u2022 The main layer keys are placed on the 3rd thumb keys because I consider shift to be a higher priority but these layers are more important the the default ctrl/alt modifiers\n\u2022 I decided to try using standard keyboard inverted T arrows on this and so far it has worked very well\n  - Enter is a 3 key combo of the arrows\n  - Home/End are combos of a side and down arrow\n\u2022 The magic key is moved to the top corner since it should not be used often and I am experimenting with what key to use in the opposite corner\n\nLayer 1 (Numpad)\n\u2022 I found the default numpad to be difficult to use for many reasons but the most important is because it does not align to the home keys\n\u2022 I decided to move the numpad up 1 row to take advantage of the following benefits:\n  - The 0 and 1 keys are in/closer to the home row\n  - The 7 8 9 keys are aligned with layer 0\n  - The layer 0 arrow keys can be re-used\n\u2022 The arithmetic keys (+ - * /) are placed in a square grid instead of a wrap around the numbers. This is easier to reach and aligns with layer 0 for / -\n\u2022 The left column has convenient keys that are missing from a standard number pad\n\u2022 You can lock the layer with a combo of nav_layer - to eliminate key hold and use it with one hand\n\u2022 The left side keys are not very important and could be replaced with whatever you want\n  - The cut/copy/paste keys are useful but paste special key (ctrl alt v) is mainly used in MS Office\n  - This has several options for paren/brackets/cbrc but I mainly use the ones on this layer\n\nLayer 2 (Navigation)\n\u2022 This layer is familiar from w a s d movements in games on the left side and the right side supports the standard modifier positions from home row mods\n\u2022 I use it often in MS Excel and Libre Office Calc but after adding the inverted T arrows on layer 0 I am using it less.\n\u2022 This is the main way that I use the symbols: & # @ !\n\nMacros/Combos\n\u2022 You should read all of the combos and get familiar with them before using this layout. Most of the important ones are noted in various places above.",
+  "tags": [
+    "custom-defined-behaviors",
+    "sticky",
+    "colemak",
+    "pr36",
+    "tailorkey",
+    "tk42mbil"
+  ],
+  "custom_defined_behaviors": "",
+  "custom_devicetree": "/* ------------------------------------------------------------\n * Important fix to sticky keys. DO NOT DELETE!\n * ------------------------------------------------------------\n */\n&sk {\n    release-after-ms = <5000>;\n    quick-release;\n    ignore-modifiers;\n};",
+  "config_parameters": [],
+  "layout_parameters": {
+    "cirque_touch_sensitivity": ""
+  },
+  "layer_names": [
+    "Base",
+    "Omarchy",
+    "Caps",
+    "Numpad",
+    "Navigation",
+    "Cursor",
+    "Mouse",
+    "MouseSlow",
+    "MouseFast",
+    "MouseWarp",
+    "Gaming",
+    "Magic"
+  ],
+  "layers": [
+    [
+      {
+        "value": "&magic",
+        "decoration": {
+          "background": "#f7a2e6ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N1"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N2"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N3"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N4"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N5"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N6"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N7"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N8"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N9"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N0"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "DOT"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "DEL"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "Q"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "W"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "F"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "P"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "G"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "J"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "L"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "U"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "Y"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "SEMI"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "COMMA"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "ESC"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "A"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "R"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "S"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "T"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "D"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "H"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "E"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "I"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "O"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "SQT"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "GRAVE"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "Z"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "X"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "V"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "B"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "K"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "M"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "UP"
+          }
+        ],
+        "decoration": {
+          "background": "#7f1ca5ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "FSLH"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "EQUAL"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "MINUS"
+          }
+        ]
+      },
+      {
+        "value": "&shl_tap",
+        "params": [
+          {
+            "value": 3
+          },
+          {
+            "value": 3
+          }
+        ],
+        "decoration": {
+          "label": "Numpad",
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&sh_tap",
+        "params": [
+          {
+            "value": "LALT"
+          },
+          {
+            "value": "LALT"
+          }
+        ],
+        "decoration": {
+          "label": "Alt",
+          "background": "#25a9f5ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "TAB"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LEFT"
+          }
+        ],
+        "decoration": {
+          "background": "#7f1ca5ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "DOWN"
+          }
+        ],
+        "decoration": {
+          "background": "#7f1ca5ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "RIGHT"
+          }
+        ],
+        "decoration": {
+          "background": "#7f1ca5ff"
+        }
+      },
+      {
+        "value": "&sh_tap",
+        "params": [
+          {
+            "value": "LCTRL"
+          },
+          {
+            "value": "LCTRL"
+          }
+        ],
+        "decoration": {
+          "label": "Ctrl",
+          "background": "#79e71aff"
+        }
+      },
+      {
+        "value": "&sh_tap",
+        "params": [
+          {
+            "value": "LSHFT"
+          },
+          {
+            "value": "LSHFT"
+          }
+        ],
+        "decoration": {
+          "label": "Shift",
+          "background": "#d2da57ff"
+        }
+      },
+      {
+        "value": "&sh_tap",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "LA",
+                "params": [
+                  {
+                    "value": "LGUI"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "LGUI"
+          }
+        ],
+        "decoration": {
+          "label": "WM / Win",
+          "background": "#f73dd9ff"
+        }
+      },
+      {
+        "value": "&enter_nav",
+        "params": [
+          {
+            "value": 4
+          },
+          {
+            "value": "RET"
+          }
+        ],
+        "decoration": {
+          "label": "Enter / Nav",
+          "background": "#7f1ca5ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "SPACE"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "BSPC"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&sh_tap",
+        "params": [
+          {
+            "value": "LGUI"
+          },
+          {
+            "value": "LGUI"
+          }
+        ],
+        "decoration": {
+          "label": "Super",
+          "background": "#f73dd9ff"
+        }
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      }
+    ],
+    [
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "Q"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "W"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "F"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "P"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "G"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "J"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "L"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "U"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "Y"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "A"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "R"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "S"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "T"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "D"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "H"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "N"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "E"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "I"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "O"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "X"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "C"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "V"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "B"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "K"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "M"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "RSHFT"
+          }
+        ],
+        "decoration": {
+          "background": "#db0c0cff"
+        }
+      },
+      {
+        "value": "&trans"
+      }
+    ],
+    [
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "GRAVE"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "BSLH"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "BSLH"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "N3"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "N4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "INS"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "N6"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N7"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N8"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N9"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "N4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "DEL"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C_MUTE"
+          }
+        ],
+        "decoration": {
+          "background": "#9038dbff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C_VOL_DN"
+          }
+        ],
+        "decoration": {
+          "background": "#9038dbff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C_VOL_UP"
+          }
+        ],
+        "decoration": {
+          "background": "#9038dbff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "LBKT"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "RBKT"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "LA",
+                "params": [
+                  {
+                    "value": "DEL"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&P000"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N4"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N5"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N6"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "N5"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "Y"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LBKT"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "RBKT"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "N9"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "N0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "F"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "icon": "fa-search",
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&C000"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N1"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N2"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N3"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "N8"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "background": "#d59a15ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "EQUAL"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "background": "#d59a15ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "LS",
+                "params": [
+                  {
+                    "value": "Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "Z"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&sticky_cut",
+        "decoration": {
+          "label": "Cut",
+          "icon": "fa-cut",
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&sticky_copy",
+        "decoration": {
+          "label": "Copy",
+          "icon": "fa-copy",
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "V"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Paste",
+          "icon": "fa-paste",
+          "background": "#fffec9"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "LA",
+                "params": [
+                  {
+                    "value": "V"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "PasteSp",
+          "icon": "fa-paste",
+          "background": "#fffec9"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "EQUAL"
+          }
+        ],
+        "decoration": {
+          "background": "#d59a15ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N0"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N0"
+          }
+        ],
+        "decoration": {
+          "background": "#ffffffff"
+        }
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "FSLH"
+          }
+        ],
+        "decoration": {
+          "background": "#d59a15ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "MINUS"
+          }
+        ],
+        "decoration": {
+          "background": "#d59a15ff"
+        }
+      },
+      {
+        "value": "&none",
+        "decoration": {
+          "icon": "io-finger-print",
+          "background": "#db0c0cff"
+        }
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "BSPC"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Dlt Wrd",
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LEFT"
+          }
+        ],
+        "decoration": {
+          "background": "#7f1ca5ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "DOWN"
+          }
+        ],
+        "decoration": {
+          "background": "#7f1ca5ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "RIGHT"
+          }
+        ],
+        "decoration": {
+          "background": "#7f1ca5ff"
+        }
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      }
+    ],
+    [
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "GRAVE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LBKT"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "RBKT"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "N9"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "N0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&cur_SELECT_LINE_v1_TKZ"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C_BRI_UP"
+          }
+        ],
+        "decoration": {
+          "background": "#9038dbff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C_PREV"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C_PREV"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C_PP"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C_NEXT"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "PSCRN"
+          }
+        ]
+      },
+      {
+        "value": "&trans",
+        "decoration": {
+          "background": "#fbe6feff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "LBKT"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "RBKT"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "UP"
+          }
+        ],
+        "decoration": {
+          "background": "#7f1ca5ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "BSPC"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "DEL"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C_BRI_DN"
+          }
+        ],
+        "decoration": {
+          "background": "#9038dbff"
+        }
+      },
+      {
+        "value": "&cur_EXTEND_WORD_v1_TKZ"
+      },
+      {
+        "value": "&cur_EXTEND_LINE_v1_TKZ"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "PG_UP"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "PG_DN"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "SLCK"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "Y"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "background": "#fffec9"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "N3"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LEFT"
+          }
+        ],
+        "decoration": {
+          "background": "#7f1ca5ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "DOWN"
+          }
+        ],
+        "decoration": {
+          "background": "#7f1ca5ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "RIGHT"
+          }
+        ],
+        "decoration": {
+          "background": "#7f1ca5ff"
+        }
+      },
+      {
+        "value": "&cur_SELECT_WORD_v1_TKZ"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "RSHFT"
+          }
+        ],
+        "decoration": {
+          "background": "#d2da57"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "RCTRL"
+          }
+        ],
+        "decoration": {
+          "background": "#79e71aff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "RALT"
+          }
+        ],
+        "decoration": {
+          "background": "#25a9f5ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "RGUI"
+          }
+        ],
+        "decoration": {
+          "background": "#f73dd9ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "PAUSE_BREAK"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "LS",
+                "params": [
+                  {
+                    "value": "Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "Z"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&sticky_cut",
+        "decoration": {
+          "icon": "fa-cut",
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&sticky_copy",
+        "decoration": {
+          "icon": "fa-copy",
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "V"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "icon": "fa-paste",
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "LA",
+                "params": [
+                  {
+                    "value": "V"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "background": "#fffec9"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "N6"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "N7"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "N3"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "N2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "N1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&trans",
+        "decoration": {
+          "label": "Bk Word",
+          "background": "#fbe6fe"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "BSPC"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Dlt Wrd",
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LEFT"
+          }
+        ],
+        "decoration": {
+          "background": "#7f1ca5ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "DOWN"
+          }
+        ],
+        "decoration": {
+          "background": "#7f1ca5ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "RIGHT"
+          }
+        ],
+        "decoration": {
+          "background": "#7f1ca5ff"
+        }
+      },
+      {
+        "value": "&trans",
+        "decoration": {
+          "background": "#fffec9"
+        }
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans",
+        "decoration": {
+          "background": "#fffec9"
+        }
+      },
+      {
+        "value": "&none",
+        "decoration": {
+          "icon": "io-finger-print",
+          "background": "#db0c0cff"
+        }
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans",
+        "decoration": {
+          "icon": "io-finger-print",
+          "color": "#ffffffff",
+          "background": "#000000ff"
+        }
+      }
+    ],
+    [
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "ESC"
+          }
+        ],
+        "decoration": {
+          "background": "#f8e6d7"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "INS"
+          }
+        ],
+        "decoration": {
+          "background": "#f8e6d7"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "TAB"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "background": "#f8e6d7"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "DEL"
+          }
+        ],
+        "decoration": {
+          "background": "#f8e6d7"
+        }
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "K_APP"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "PAUSE_BREAK"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "SLCK"
+          }
+        ]
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "CAPS"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "RET"
+          }
+        ],
+        "decoration": {
+          "background": "#f8e6d7"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "Y"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Redo",
+          "icon": "fa-redo",
+          "background": "#fbe6fe"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "Z"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Undo",
+          "icon": "fa-undo",
+          "background": "#fbe6fe"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "BSPC"
+          }
+        ],
+        "decoration": {
+          "background": "#f8e6d7"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "X"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Cut",
+          "icon": "fa-cut",
+          "background": "#fffec9"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "X"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Cut",
+          "icon": "fa-cut",
+          "background": "#fffec9"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "TAB"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "background": "#f8e6d7"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "Z"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Undo",
+          "icon": "fa-undo",
+          "background": "#fbe6fe"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "Y"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Redo",
+          "icon": "fa-redo",
+          "background": "#fbe6fe"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "TAB"
+          }
+        ],
+        "decoration": {
+          "background": "#f8e6d7"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "PSCRN"
+          }
+        ]
+      },
+      {
+        "value": "&sk",
+        "params": [
+          {
+            "value": "LSHFT"
+          }
+        ],
+        "decoration": {
+          "background": "#d2dfe2"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LGUI"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LALT"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LCTRL"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LSHFT"
+          }
+        ],
+        "decoration": {
+          "background": "#d2da57ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "C"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Copy",
+          "icon": "fa-copy",
+          "background": "#fffec9"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "C"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Copy",
+          "icon": "fa-copy",
+          "background": "#fffec9"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LEFT"
+          }
+        ],
+        "decoration": {
+          "background": "#d9f9c9"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "UP"
+          }
+        ],
+        "decoration": {
+          "background": "#d9f9c9"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "DOWN"
+          }
+        ],
+        "decoration": {
+          "background": "#d9f9c9"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "RIGHT"
+          }
+        ],
+        "decoration": {
+          "background": "#d9f9c9"
+        }
+      },
+      {
+        "value": "&sk",
+        "params": [
+          {
+            "value": "RSHFT"
+          }
+        ],
+        "decoration": {
+          "background": "#d2dfe2"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "L"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "URL bar",
+          "background": "#fbe6fe"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "A"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "SelectAll",
+          "background": "#e0ebf6"
+        }
+      },
+      {
+        "value": "&cur_SELECT_LINE_v1_TKZ",
+        "decoration": {
+          "background": "#e0ebf6"
+        }
+      },
+      {
+        "value": "&cur_SELECT_WORD_v1_TKZ",
+        "decoration": {
+          "background": "#e0ebf6"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "F"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Find",
+          "icon": "fa-search",
+          "background": "#fbe6fe"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "V"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Paste",
+          "icon": "fa-paste",
+          "background": "#fffec9"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "V"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Paste",
+          "icon": "fa-paste",
+          "background": "#fffec9"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "HOME"
+          }
+        ],
+        "decoration": {
+          "background": "#d9f9c9"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "PG_UP"
+          }
+        ],
+        "decoration": {
+          "background": "#d9f9c9"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "PG_DN"
+          }
+        ],
+        "decoration": {
+          "background": "#d9f9c9"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "END"
+          }
+        ],
+        "decoration": {
+          "background": "#d9f9c9"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "L"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "URL bar",
+          "background": "#fbe6fe"
+        }
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "LS",
+                "params": [
+                  {
+                    "value": "G"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Prev",
+          "icon": "fa-search-minus",
+          "background": "#fbe6fe"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "G"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Next",
+          "icon": "fa-search-plus",
+          "background": "#fbe6fe"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "F"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Find",
+          "icon": "fa-search",
+          "background": "#fbe6fe"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "LS",
+                "params": [
+                  {
+                    "value": "G"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Prev",
+          "icon": "fa-search-minus",
+          "background": "#fbe6fe"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "G"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "label": "Next",
+          "icon": "fa-search-plus",
+          "background": "#fbe6fe"
+        }
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&none",
+        "decoration": {
+          "icon": "io-finger-print",
+          "background": "#000000ff"
+        }
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&cur_SELECT_NONE_v1_TKZ",
+        "decoration": {
+          "background": "#e0ebf6"
+        }
+      },
+      {
+        "value": "&cur_EXTEND_LINE_v1_TKZ",
+        "decoration": {
+          "background": "#e0ebf6"
+        }
+      },
+      {
+        "value": "&cur_EXTEND_WORD_v1_TKZ",
+        "decoration": {
+          "background": "#e0ebf6"
+        }
+      }
+    ],
+    [
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&msc",
+        "params": [
+          {
+            "value": "SCRL_LEFT"
+          }
+        ]
+      },
+      {
+        "value": "&mmv",
+        "params": [
+          {
+            "value": "MOVE_UP"
+          }
+        ]
+      },
+      {
+        "value": "&msc",
+        "params": [
+          {
+            "value": "SCRL_RIGHT"
+          }
+        ]
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&mo",
+        "params": [
+          {
+            "value": 8
+          }
+        ]
+      },
+      {
+        "value": "&mo",
+        "params": [
+          {
+            "value": 9
+          }
+        ]
+      },
+      {
+        "value": "&mo",
+        "params": [
+          {
+            "value": 7
+          }
+        ]
+      },
+      {
+        "value": "&mkp",
+        "params": [
+          {
+            "value": "LCLK"
+          }
+        ],
+        "decoration": {
+          "background": "#25a9f5ff"
+        }
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&msc",
+        "params": [
+          {
+            "value": "SCRL_UP"
+          }
+        ]
+      },
+      {
+        "value": "&mmv",
+        "params": [
+          {
+            "value": "MOVE_LEFT"
+          }
+        ]
+      },
+      {
+        "value": "&mmv",
+        "params": [
+          {
+            "value": "MOVE_DOWN"
+          }
+        ]
+      },
+      {
+        "value": "&mmv",
+        "params": [
+          {
+            "value": "MOVE_RIGHT"
+          }
+        ]
+      },
+      {
+        "value": "&msc",
+        "params": [
+          {
+            "value": "SCRL_UP"
+          }
+        ]
+      },
+      {
+        "value": "&msc",
+        "params": [
+          {
+            "value": "SCRL_UP"
+          }
+        ]
+      },
+      {
+        "value": "&sk",
+        "params": [
+          {
+            "value": "RSHFT"
+          }
+        ]
+      },
+      {
+        "value": "&sk",
+        "params": [
+          {
+            "value": "RCTRL"
+          }
+        ]
+      },
+      {
+        "value": "&sk",
+        "params": [
+          {
+            "value": "RALT"
+          }
+        ]
+      },
+      {
+        "value": "&sk",
+        "params": [
+          {
+            "value": "RGUI"
+          }
+        ]
+      },
+      {
+        "value": "&mkp",
+        "params": [
+          {
+            "value": "MB4"
+          }
+        ]
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&msc",
+        "params": [
+          {
+            "value": "SCRL_DOWN"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "X"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "C"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "V"
+              }
+            ]
+          }
+        ],
+        "decoration": {
+          "background": "#fffec9ff"
+        }
+      },
+      {
+        "value": "&msc",
+        "params": [
+          {
+            "value": "SCRL_DOWN"
+          }
+        ]
+      },
+      {
+        "value": "&msc",
+        "params": [
+          {
+            "value": "SCRL_DOWN"
+          }
+        ]
+      },
+      {
+        "value": "&msc",
+        "params": [
+          {
+            "value": "SCRL_LEFT"
+          }
+        ]
+      },
+      {
+        "value": "&mmv",
+        "params": [
+          {
+            "value": "MOVE_UP"
+          }
+        ]
+      },
+      {
+        "value": "&msc",
+        "params": [
+          {
+            "value": "SCRL_RIGHT"
+          }
+        ]
+      },
+      {
+        "value": "&mkp",
+        "params": [
+          {
+            "value": "RCLK"
+          }
+        ],
+        "decoration": {
+          "background": "#f73dd9ff"
+        }
+      },
+      {
+        "value": "&mkp",
+        "params": [
+          {
+            "value": "MB5"
+          }
+        ]
+      },
+      {
+        "value": "&mo",
+        "params": [
+          {
+            "value": 7
+          }
+        ]
+      },
+      {
+        "value": "&mo",
+        "params": [
+          {
+            "value": 9
+          }
+        ]
+      },
+      {
+        "value": "&mo",
+        "params": [
+          {
+            "value": 8
+          }
+        ]
+      },
+      {
+        "value": "&mmv",
+        "params": [
+          {
+            "value": "MOVE_LEFT"
+          }
+        ]
+      },
+      {
+        "value": "&mmv",
+        "params": [
+          {
+            "value": "MOVE_DOWN"
+          }
+        ]
+      },
+      {
+        "value": "&mmv",
+        "params": [
+          {
+            "value": "MOVE_RIGHT"
+          }
+        ]
+      },
+      {
+        "value": "&mkp",
+        "params": [
+          {
+            "value": "LCLK"
+          }
+        ],
+        "decoration": {
+          "background": "#25a9f5ff"
+        }
+      },
+      {
+        "value": "&mkp",
+        "params": [
+          {
+            "value": "RCLK"
+          }
+        ],
+        "decoration": {
+          "background": "#f73dd9ff"
+        }
+      },
+      {
+        "value": "&mkp",
+        "params": [
+          {
+            "value": "MCLK"
+          }
+        ],
+        "decoration": {
+          "background": "#d59a15ff"
+        }
+      },
+      {
+        "value": "&mkp",
+        "params": [
+          {
+            "value": "LCLK"
+          }
+        ],
+        "decoration": {
+          "background": "#25a9f5ff"
+        }
+      },
+      {
+        "value": "&mkp",
+        "params": [
+          {
+            "value": "RCLK"
+          }
+        ],
+        "decoration": {
+          "background": "#f73dd9ff"
+        }
+      },
+      {
+        "value": "&mkp",
+        "params": [
+          {
+            "value": "MCLK"
+          }
+        ],
+        "decoration": {
+          "background": "#d59a15ff"
+        }
+      }
+    ],
+    [
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      }
+    ],
+    [
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      }
+    ],
+    [
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      },
+      {
+        "value": "&trans"
+      }
+    ],
+    [
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "ESC"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N1"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N2"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N3"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N4"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N5"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N6"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N7"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N8"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N9"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N0"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "MINUS"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "RET"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "TAB"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "Q"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "W"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "E"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "R"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "Y"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "U"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "I"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "O"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "P"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "EQUAL"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "GRAVE"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LSHFT"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "A"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "S"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "D"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "F"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "H"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "J"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "K"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "L"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "SEMI"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "SQT"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "B"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LCTRL"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "Z"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "X"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "V"
+          }
+        ],
+        "decoration": {
+          "background": "#db0c0cff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "N"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "M"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "UP"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "COMMA"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LS",
+            "params": [
+              {
+                "value": "DOT"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LGUI"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LALT"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "T"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "G"
+          }
+        ],
+        "decoration": {
+          "background": "#db0c0cff"
+        }
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LEFT"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "DOWN"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "RIGHT"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "SPACE"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LSHFT"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LCTRL"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "BSPC"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LALT"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "RET"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "value": "&mstr1_v1_TKZ"
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C_BRI_DN"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C_BRI_UP"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C_PREV"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C_NEXT"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C_PP"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C_MUTE"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C_VOL_DN"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "C_VOL_UP"
+          }
+        ]
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&bt",
+        "params": [
+          {
+            "value": "BT_CLR"
+          }
+        ]
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&bootloader"
+      },
+      {
+        "value": "&rgb_ug",
+        "params": [
+          {
+            "value": "RGB_SPI"
+          }
+        ]
+      },
+      {
+        "value": "&rgb_ug",
+        "params": [
+          {
+            "value": "RGB_SAI"
+          }
+        ]
+      },
+      {
+        "value": "&rgb_ug",
+        "params": [
+          {
+            "value": "RGB_HUI"
+          }
+        ]
+      },
+      {
+        "value": "&rgb_ug",
+        "params": [
+          {
+            "value": "RGB_BRI"
+          }
+        ]
+      },
+      {
+        "value": "&rgb_ug",
+        "params": [
+          {
+            "value": "RGB_TOG"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "CAPS"
+          }
+        ]
+      },
+      {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "KP_NUM"
+          }
+        ]
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&bt",
+        "params": [
+          {
+            "value": "BT_CLR_ALL"
+          }
+        ]
+      },
+      {
+        "value": "&bootloader"
+      },
+      {
+        "value": "&reset"
+      },
+      {
+        "value": "&rgb_ug",
+        "params": [
+          {
+            "value": "RGB_SPD"
+          }
+        ]
+      },
+      {
+        "value": "&rgb_ug",
+        "params": [
+          {
+            "value": "RGB_SAD"
+          }
+        ]
+      },
+      {
+        "value": "&rgb_ug",
+        "params": [
+          {
+            "value": "RGB_HUD"
+          }
+        ]
+      },
+      {
+        "value": "&rgb_ug",
+        "params": [
+          {
+            "value": "RGB_BRD"
+          }
+        ]
+      },
+      {
+        "value": "&rgb_ug",
+        "params": [
+          {
+            "value": "RGB_EFF"
+          }
+        ]
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&tog",
+        "params": [
+          {
+            "value": 1
+          }
+        ],
+        "decoration": {
+          "label": "Omarchy",
+          "background": "#7f1ca5ff"
+        }
+      },
+      {
+        "value": "&reset"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&bt_0"
+      },
+      {
+        "value": "&bt_1"
+      },
+      {
+        "value": "&bt_2"
+      },
+      {
+        "value": "&bt_3"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&out",
+        "params": [
+          {
+            "value": "OUT_USB"
+          }
+        ]
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&to",
+        "params": [
+          {
+            "value": 0
+          }
+        ]
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      },
+      {
+        "value": "&none"
+      }
+    ]
+  ],
+  "macros": [
+    {
+      "name": "&AS_Shifted_v1_TKZ",
+      "description": "AutoShift Helper- &AS main macro is chained to &AS_HT hold tap and &AS_Shifted macro - TailorKey",
+      "waitMs": 0,
+      "tapMs": 0,
+      "bindings": [
+        {
+          "value": "&macro_press"
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "LSHFT"
+            }
+          ]
+        },
+        {
+          "value": "&macro_tap"
+        },
+        {
+          "value": "&macro_param_1to1"
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "MACRO_PLACEHOLDER"
+            }
+          ]
+        },
+        {
+          "value": "&macro_release"
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "LSHFT"
+            }
+          ]
+        }
+      ],
+      "params": [
+        "code"
+      ]
+    },
+    {
+      "name": "&AS_v1_TKZ",
+      "description": "AutoShift (Assign &AS to a Key) - &AS main macro is chained to &AS_HT hold tap and &AS_Shifted macro - TailorKey",
+      "waitMs": 0,
+      "tapMs": 0,
+      "bindings": [
+        {
+          "value": "&macro_press"
+        },
+        {
+          "value": "&macro_param_1to1"
+        },
+        {
+          "value": "&macro_param_1to2"
+        },
+        {
+          "value": "&AS_HT_v2_TKZ",
+          "params": [
+            {
+              "value": "MACRO_PLACEHOLDER"
+            },
+            {
+              "value": "MACRO_PLACEHOLDER"
+            }
+          ]
+        },
+        {
+          "value": "&macro_pause_for_release"
+        },
+        {
+          "value": "&macro_release"
+        },
+        {
+          "value": "&macro_param_1to1"
+        },
+        {
+          "value": "&macro_param_1to2"
+        },
+        {
+          "value": "&AS_HT_v2_TKZ",
+          "params": [
+            {
+              "value": "MACRO_PLACEHOLDER"
+            },
+            {
+              "value": "MACRO_PLACEHOLDER"
+            }
+          ]
+        }
+      ],
+      "params": [
+        "code"
+      ]
+    },
+    {
+      "name": "&cur_EXTEND_LINE_v1_TKZ",
+      "description": "Cursor Layer - Extent Line (seq) - TailorKey",
+      "waitMs": 1,
+      "tapMs": 1,
+      "bindings": [
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "LS",
+              "params": [
+                {
+                  "value": "END"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "params": []
+    },
+    {
+      "name": "&cur_EXTEND_WORD_v1_TKZ",
+      "description": "Cursor Layer - Extend Word (seq) - TailorKey",
+      "waitMs": 1,
+      "tapMs": 1,
+      "bindings": [
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "LC",
+              "params": [
+                {
+                  "value": "LS",
+                  "params": [
+                    {
+                      "value": "RIGHT"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "params": []
+    },
+    {
+      "name": "&cur_SELECT_LINE_v1_TKZ",
+      "description": "Cursor Layer - Select Line (seq) - TailorKey",
+      "waitMs": 1,
+      "tapMs": 1,
+      "bindings": [
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "HOME"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "LS",
+              "params": [
+                {
+                  "value": "END"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "params": []
+    },
+    {
+      "name": "&cur_SELECT_NONE_v1_TKZ",
+      "description": "Cursor Layer - Select None (seq) - TailorKey",
+      "waitMs": 1,
+      "tapMs": 1,
+      "bindings": [
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "DOWN"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "UP"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "RIGHT"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "LEFT"
+            }
+          ]
+        }
+      ],
+      "params": []
+    },
+    {
+      "name": "&cur_SELECT_WORD_v1_TKZ",
+      "description": "Cursor Layer - Select Word (seq) - TailorKey",
+      "waitMs": 1,
+      "tapMs": 1,
+      "bindings": [
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "LC",
+              "params": [
+                {
+                  "value": "LEFT"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "LC",
+              "params": [
+                {
+                  "value": "LS",
+                  "params": [
+                    {
+                      "value": "RIGHT"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "params": []
+    },
+    {
+      "name": "&mod_tab_chord_v2_TKZ",
+      "description": "mod_tab_switcher_chord -  TailorKey",
+      "waitMs": 0,
+      "tapMs": 0,
+      "bindings": [
+        {
+          "value": "&macro_press"
+        },
+        {
+          "value": "&macro_param_2to1"
+        },
+        {
+          "value": "&mo",
+          "params": [
+            {
+              "value": "MACRO_PLACEHOLDER"
+            }
+          ]
+        },
+        {
+          "value": "&macro_press"
+        },
+        {
+          "value": "&macro_param_1to1"
+        },
+        {
+          "value": "&mod_tab_v1_TKZ",
+          "params": [
+            {
+              "value": "MACRO_PLACEHOLDER"
+            }
+          ]
+        },
+        {
+          "value": "&macro_pause_for_release"
+        },
+        {
+          "value": "&macro_release"
+        },
+        {
+          "value": "&macro_param_1to1"
+        },
+        {
+          "value": "&mod_tab_v1_TKZ",
+          "params": [
+            {
+              "value": "MACRO_PLACEHOLDER"
+            }
+          ]
+        },
+        {
+          "value": "&macro_release"
+        },
+        {
+          "value": "&macro_param_2to1"
+        },
+        {
+          "value": "&mo",
+          "params": [
+            {
+              "value": "MACRO_PLACEHOLDER"
+            }
+          ]
+        }
+      ],
+      "params": [
+        "code",
+        "layer"
+      ]
+    },
+    {
+      "name": "&mod_tab_v1_TKZ",
+      "description": "mod_tab_switcher - TailorKey\n\n",
+      "waitMs": 0,
+      "tapMs": 0,
+      "bindings": [
+        {
+          "value": "&macro_press"
+        },
+        {
+          "value": "&macro_param_1to1"
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "MACRO_PLACEHOLDER"
+            }
+          ]
+        },
+        {
+          "value": "&macro_tap"
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "TAB"
+            }
+          ]
+        },
+        {
+          "value": "&macro_pause_for_release"
+        },
+        {
+          "value": "&macro_release"
+        },
+        {
+          "value": "&macro_param_1to1"
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "MACRO_PLACEHOLDER"
+            }
+          ]
+        }
+      ],
+      "params": [
+        "code"
+      ]
+    },
+    {
+      "name": "&mstr1_v1_TKZ",
+      "description": "macro string1 sample - Magic Layer F1 - Text output sample macro 1 \"\u00a1Hola!\" - TailorKey",
+      "bindings": [
+        {
+          "value": "&macro_press"
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "RALT"
+            }
+          ]
+        },
+        {
+          "value": "&macro_tap"
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "KP_N0"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "KP_N1"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "KP_N6"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "KP_N1"
+            }
+          ]
+        },
+        {
+          "value": "&macro_release"
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "RALT"
+            }
+          ]
+        },
+        {
+          "value": "&macro_press"
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "LSHFT"
+            }
+          ]
+        },
+        {
+          "value": "&macro_tap"
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "H"
+            }
+          ]
+        },
+        {
+          "value": "&macro_release"
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "LSHFT"
+            }
+          ]
+        },
+        {
+          "value": "&macro_tap"
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "O"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "L"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "A"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "LS",
+              "params": [
+                {
+                  "value": "N1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "SPACE"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "RET"
+            }
+          ]
+        }
+      ],
+      "params": []
+    },
+    {
+      "name": "&symb_dotdot_v1_TKZ",
+      "description": "Symbol layer dot dot",
+      "waitMs": 0,
+      "tapMs": 0,
+      "bindings": [
+        {
+          "value": "&macro_tap"
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "DOT"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "DOT"
+            }
+          ]
+        }
+      ],
+      "params": []
+    },
+    {
+      "name": "&C000",
+      "description": ",000",
+      "bindings": [
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "COMMA"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "N0"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "N0"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "N0"
+            }
+          ]
+        }
+      ],
+      "params": []
+    },
+    {
+      "name": "&P000",
+      "description": "000",
+      "bindings": [
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "N0"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "N0"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "N0"
+            }
+          ]
+        }
+      ],
+      "params": []
+    },
+    {
+      "name": "&alt_tab",
+      "description": "",
+      "bindings": [
+        {
+          "value": "&sk",
+          "params": [
+            {
+              "value": "LALT"
+            }
+          ]
+        },
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "TAB"
+            }
+          ]
+        }
+      ],
+      "params": []
+    },
+    {
+      "name": "&sticky_cut",
+      "description": "Clear sticky shift before running",
+      "bindings": [
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "LC",
+              "params": [
+                {
+                  "value": "X"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "params": []
+    },
+    {
+      "name": "&sticky_copy",
+      "description": "Clear sticky shift before running",
+      "bindings": [
+        {
+          "value": "&kp",
+          "params": [
+            {
+              "value": "LC",
+              "params": [
+                {
+                  "value": "C"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "params": []
+    }
+  ],
+  "inputListeners": [
+    {
+      "code": "&mmv_input_listener",
+      "inputProcessors": [],
+      "nodes": [
+        {
+          "code": "LAYER_MouseSlow",
+          "description": "LAYER_MouseSlow",
+          "layers": [
+            7
+          ],
+          "inputProcessors": [
+            {
+              "code": "&zip_xy_scaler",
+              "params": [
+                1,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "code": "LAYER_MouseFast",
+          "description": "LAYER_MouseFast",
+          "layers": [
+            8
+          ],
+          "inputProcessors": [
+            {
+              "code": "&zip_xy_scaler",
+              "params": [
+                3,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "code": "LAYER_MouseWarp",
+          "description": "LAYER_MouseWarp",
+          "layers": [
+            9
+          ],
+          "inputProcessors": [
+            {
+              "code": "&zip_xy_scaler",
+              "params": [
+                12,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "&msc_input_listener",
+      "inputProcessors": [],
+      "nodes": [
+        {
+          "code": "LAYER_MouseSlow",
+          "description": "LAYER_MouseSlow",
+          "layers": [
+            7
+          ],
+          "inputProcessors": [
+            {
+              "code": "&zip_scroll_scaler",
+              "params": [
+                1,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "code": "LAYER_MouseFast",
+          "description": "LAYER_MouseFast",
+          "layers": [
+            8
+          ],
+          "inputProcessors": [
+            {
+              "code": "&zip_scroll_scaler",
+              "params": [
+                3,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "code": "LAYER_MouseWarp",
+          "description": "LAYER_MouseWarp",
+          "layers": [
+            9
+          ],
+          "inputProcessors": [
+            {
+              "code": "&zip_scroll_scaler",
+              "params": [
+                12,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "&cirque_lh_listener",
+      "inputProcessors": [
+        {
+          "code": "&zip_xy_scaler",
+          "params": [
+            1,
+            8
+          ]
+        },
+        {
+          "code": "&zip_xy_transform",
+          "params": [
+            [
+              "INPUT_TRANSFORM_Y_INVERT"
+            ]
+          ]
+        },
+        {
+          "code": "&zip_xy_to_scroll_mapper",
+          "params": []
+        },
+        {
+          "code": "&zip_click_to_right_click_mapper",
+          "params": []
+        },
+        {
+          "code": "&zip_temp_layer",
+          "params": [
+            6,
+            250
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "code": "layer_7",
+          "layers": [
+            7
+          ],
+          "inputProcessors": [
+            {
+              "code": "&zip_xy_scaler",
+              "params": [
+                5,
+                14
+              ]
+            },
+            {
+              "code": "&zip_xy_transform",
+              "params": [
+                [
+                  "INPUT_TRANSFORM_Y_INVERT"
+                ]
+              ]
+            },
+            {
+              "code": "&zip_xy_to_scroll_mapper",
+              "params": []
+            },
+            {
+              "code": "&zip_click_to_right_click_mapper",
+              "params": []
+            }
+          ]
+        },
+        {
+          "code": "layer_8",
+          "layers": [
+            8
+          ],
+          "inputProcessors": [
+            {
+              "code": "&zip_xy_scaler",
+              "params": [
+                3,
+                2
+              ]
+            },
+            {
+              "code": "&zip_xy_transform",
+              "params": [
+                [
+                  "INPUT_TRANSFORM_Y_INVERT"
+                ]
+              ]
+            },
+            {
+              "code": "&zip_xy_to_scroll_mapper",
+              "params": []
+            },
+            {
+              "code": "&zip_click_to_right_click_mapper",
+              "params": []
+            }
+          ]
+        },
+        {
+          "code": "layer_9",
+          "layers": [
+            9
+          ],
+          "inputProcessors": [
+            {
+              "code": "&zip_xy_scaler",
+              "params": [
+                13,
+                3
+              ]
+            },
+            {
+              "code": "&zip_xy_transform",
+              "params": [
+                [
+                  "INPUT_TRANSFORM_Y_INVERT"
+                ]
+              ]
+            },
+            {
+              "code": "&zip_xy_to_scroll_mapper",
+              "params": []
+            },
+            {
+              "code": "&zip_click_to_right_click_mapper",
+              "params": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "&cirque_rh_listener",
+      "inputProcessors": [
+        {
+          "code": "&zip_xy_scaler",
+          "params": [
+            5,
+            2
+          ]
+        },
+        {
+          "code": "&zip_temp_layer",
+          "params": [
+            6,
+            250
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "code": "layer_7",
+          "layers": [
+            7
+          ],
+          "inputProcessors": [
+            {
+              "code": "&zip_xy_scaler",
+              "params": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "code": "layer_8",
+          "layers": [
+            8
+          ],
+          "inputProcessors": [
+            {
+              "code": "&zip_xy_scaler",
+              "params": [
+                4,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "code": "layer_9",
+          "layers": [
+            9
+          ],
+          "inputProcessors": [
+            {
+              "code": "&zip_xy_scaler",
+              "params": [
+                6,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "holdTaps": [
+    {
+      "name": "&AS_HT_v2_TKZ",
+      "description": "AutoShift Helper - &AS main macro is chained to &AS_HT hold tap and &AS_Shifted macro. For faster typists, it is recommended to decrease the tapping-term-ms value. A suggested value is 135 ms.\nMore: https://github.com/nickcoutsos/keymap-editor/wiki/Autoshift-using-ZMK-behaviors",
+      "bindings": [
+        "&AS_Shifted_v1_TKZ",
+        "&kp"
+      ],
+      "tappingTermMs": 190,
+      "flavor": "tap-preferred"
+    },
+    {
+      "name": "&space_v3_TKZ",
+      "description": "space_layer_access - TailorKey",
+      "bindings": [
+        "&mo",
+        "&kp"
+      ],
+      "tappingTermMs": 200,
+      "flavor": "balanced",
+      "quickTapMs": 150,
+      "requirePriorIdleMs": 0
+    },
+    {
+      "name": "&thumb_v2_TKZ",
+      "description": "thumb_layer_access - TailorKey",
+      "bindings": [
+        "&mo",
+        "&kp"
+      ],
+      "tappingTermMs": 200,
+      "flavor": "balanced",
+      "quickTapMs": 300,
+      "requirePriorIdleMs": 0
+    },
+    {
+      "name": "&sh_tap",
+      "description": "",
+      "bindings": [
+        "&kp",
+        "&sk"
+      ],
+      "tappingTermMs": 200,
+      "flavor": "tap-preferred",
+      "holdTriggerKeyPositions": []
+    },
+    {
+      "name": "&shl_tap",
+      "description": "",
+      "bindings": [
+        "&mo",
+        "&sl"
+      ],
+      "tappingTermMs": 200,
+      "flavor": "tap-preferred",
+      "holdTriggerKeyPositions": []
+    },
+    {
+      "name": "&enter_nav",
+      "description": "Tap = Enter, hold = Nav layer, tap-then-hold = repeating Enter",
+      "bindings": [
+        "&mo",
+        "&kp"
+      ],
+      "tappingTermMs": 200,
+      "flavor": "tap-preferred",
+      "quickTapMs": 200,
+      "holdTriggerKeyPositions": []
+    }
+  ],
+  "combos": [
+    {
+      "name": "sticky_wm_base",
+      "description": "Sticky WM modifier (Ctrl+Alt+Win) - tap M + Up, then the WM key",
+      "binding": {
+        "value": "&sk",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "LA",
+                "params": [
+                  {
+                    "value": "LGUI"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "keyPositions": [
+        43,
+        44
+      ],
+      "timeoutMs": 50,
+      "layers": [
+        0
+      ]
+    },
+    {
+      "name": "sticky_wm_omarchy",
+      "description": "Sticky Super for Omarchy mode - tap M + Up, then the Omarchy key",
+      "binding": {
+        "value": "&sk",
+        "params": [
+          {
+            "value": "LGUI"
+          }
+        ]
+      },
+      "keyPositions": [
+        43,
+        44
+      ],
+      "timeoutMs": 50,
+      "layers": [
+        1
+      ]
+    },
+    {
+      "name": "gaming_toggle_v1_TKZ",
+      "description": "toggle gaming layer - TailorKey",
+      "binding": {
+        "value": "&tog",
+        "params": [
+          {
+            "value": 10
+          }
+        ]
+      },
+      "keyPositions": [
+        50,
+        41
+      ],
+      "timeoutMs": 50,
+      "layers": [
+        -1
+      ]
+    },
+    {
+      "name": "F1_cb_v1_TKZ",
+      "description": "F1 combo for Go60 - TailorKey",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "F1"
+          }
+        ]
+      },
+      "keyPositions": [
+        1,
+        13
+      ],
+      "layers": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "F10_cb_v1_TKZ",
+      "description": "F10 combo for Go60 - TailorKey",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "F10"
+          }
+        ]
+      },
+      "keyPositions": [
+        10,
+        22
+      ],
+      "layers": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "F11_cb_v1_TKZ",
+      "description": "F11 combo for Go60 - TailorKey",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "F11"
+          }
+        ]
+      },
+      "keyPositions": [
+        11,
+        23
+      ],
+      "layers": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "F12_cb_v1_TKZ",
+      "description": "F12 combo for Go60 - TailorKey",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "F12"
+          }
+        ]
+      },
+      "keyPositions": [
+        11,
+        10
+      ],
+      "layers": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "F2_cb_v1_TKZ",
+      "description": "F2 combo for Go60 - TailorKey",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "F2"
+          }
+        ]
+      },
+      "keyPositions": [
+        14,
+        2
+      ],
+      "layers": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "F3_cb_v1_TKZ",
+      "description": "F3 combo for Go60 - TailorKey",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "F3"
+          }
+        ]
+      },
+      "keyPositions": [
+        15,
+        3
+      ],
+      "layers": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "F4_cb_v1_TKZ",
+      "description": "F4 combo for Go60 - TailorKey",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "F4"
+          }
+        ]
+      },
+      "keyPositions": [
+        16,
+        4
+      ],
+      "layers": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "F5_cb_v1_TKZ",
+      "description": "F5 combo for Go60 - TailorKey",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "F5"
+          }
+        ]
+      },
+      "keyPositions": [
+        17,
+        5
+      ],
+      "layers": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "F6_cb_v1_TKZ",
+      "description": "F6 combo for Go60 - TailorKey",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "F6"
+          }
+        ]
+      },
+      "keyPositions": [
+        18,
+        6
+      ],
+      "layers": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "F7_cb_v1_TKZ",
+      "description": "F7 combo for Go60 - TailorKey",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "F7"
+          }
+        ]
+      },
+      "keyPositions": [
+        7,
+        19
+      ],
+      "layers": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "F8_cb_v1_TKZ",
+      "description": "F8 combo for Go60 - TailorKey",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "F8"
+          }
+        ]
+      },
+      "keyPositions": [
+        8,
+        20
+      ],
+      "layers": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "F9_cb_v1_TKZ",
+      "description": "F9 combo for Go60 - TailorKey",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "F9"
+          }
+        ]
+      },
+      "keyPositions": [
+        9,
+        21
+      ],
+      "layers": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "tabswitch_alt_v1_TKZ",
+      "description": "Alt Tab Switcher (Cursor Layer) - TailorKey",
+      "binding": {
+        "value": "&mod_tab_chord_v2_TKZ",
+        "params": [
+          {
+            "value": "LALT"
+          },
+          {
+            "value": 5
+          }
+        ]
+      },
+      "keyPositions": [
+        54,
+        0
+      ],
+      "layers": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "cb_home",
+      "description": "",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "HOME"
+          }
+        ]
+      },
+      "keyPositions": [
+        51,
+        52
+      ],
+      "layers": [
+        -1
+      ]
+    },
+    {
+      "name": "cb_delete",
+      "description": "",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "DEL"
+          }
+        ]
+      },
+      "keyPositions": [
+        59,
+        58
+      ],
+      "layers": [
+        -1
+      ]
+    },
+    {
+      "name": "cb_page_up",
+      "description": "",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "PG_UP"
+          }
+        ]
+      },
+      "keyPositions": [
+        34,
+        35
+      ],
+      "layers": [
+        -1
+      ]
+    },
+    {
+      "name": "cb_page_down",
+      "description": "",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "PG_DN"
+          }
+        ]
+      },
+      "keyPositions": [
+        46,
+        47
+      ],
+      "layers": [
+        -1
+      ]
+    },
+    {
+      "name": "cb_end",
+      "description": "",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "END"
+          }
+        ]
+      },
+      "keyPositions": [
+        52,
+        53
+      ],
+      "layers": [
+        -1
+      ]
+    },
+    {
+      "name": "cb_left_click_left",
+      "description": "",
+      "binding": {
+        "value": "&mkp",
+        "params": [
+          {
+            "value": "LCLK"
+          }
+        ]
+      },
+      "keyPositions": [
+        54,
+        55
+      ],
+      "layers": [
+        -1
+      ]
+    },
+    {
+      "name": "cb_launcher",
+      "description": "Launcher: Ctrl+Alt+Win+Space (PowerToys Run)",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "LA",
+                "params": [
+                  {
+                    "value": "LG",
+                    "params": [
+                      {
+                        "value": "SPACE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "keyPositions": [
+        51,
+        52,
+        53
+      ],
+      "layers": [
+        0
+      ]
+    },
+    {
+      "name": "cb_launcher_omarchy",
+      "description": "Launcher in Omarchy mode: Super+Space",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LG",
+            "params": [
+              {
+                "value": "SPACE"
+              }
+            ]
+          }
+        ]
+      },
+      "keyPositions": [
+        51,
+        52,
+        53
+      ],
+      "layers": [
+        1
+      ]
+    },
+    {
+      "name": "tabswitch_ctrl_v1_TKZ",
+      "description": "Alt Tab Switcher (Cursor Layer) - TailorKey",
+      "binding": {
+        "value": "&mod_tab_chord_v2_TKZ",
+        "params": [
+          {
+            "value": "LCTRL"
+          },
+          {
+            "value": 5
+          }
+        ]
+      },
+      "keyPositions": [
+        49,
+        50
+      ],
+      "layers": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "cb_enter_2",
+      "description": "",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "RET"
+          }
+        ]
+      },
+      "keyPositions": [
+        48,
+        49,
+        50
+      ],
+      "layers": [
+        -1
+      ]
+    },
+    {
+      "name": "cb_arrow_up",
+      "description": "",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "UP"
+          }
+        ]
+      },
+      "keyPositions": [
+        44,
+        52
+      ],
+      "layers": [
+        -1
+      ]
+    },
+    {
+      "name": "cb_find",
+      "description": "",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "F"
+              }
+            ]
+          }
+        ]
+      },
+      "keyPositions": [
+        15,
+        36
+      ],
+      "layers": [
+        -1
+      ]
+    },
+    {
+      "name": "cb_ctrl_shift_tab",
+      "description": "",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "LS",
+                "params": [
+                  {
+                    "value": "TAB"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "keyPositions": [
+        48,
+        49
+      ],
+      "layers": [
+        -1
+      ]
+    },
+    {
+      "name": "cb_left_click_right",
+      "description": "",
+      "binding": {
+        "value": "&mkp",
+        "params": [
+          {
+            "value": "LCLK"
+          }
+        ]
+      },
+      "keyPositions": [
+        58,
+        57
+      ],
+      "layers": [
+        -1
+      ]
+    },
+    {
+      "name": "cp_caps_word",
+      "description": "",
+      "binding": {
+        "value": "&caps_word"
+      },
+      "keyPositions": [
+        57,
+        31
+      ],
+      "layers": [
+        -1
+      ]
+    },
+    {
+      "name": "cb_del_word",
+      "description": "",
+      "binding": {
+        "value": "&kp",
+        "params": [
+          {
+            "value": "LC",
+            "params": [
+              {
+                "value": "BSPC"
+              }
+            ]
+          }
+        ]
+      },
+      "keyPositions": [
+        59,
+        51
+      ],
+      "layers": [
+        -1
+      ]
+    },
+    {
+      "name": "cb_tg_keypad",
+      "description": "",
+      "binding": {
+        "value": "&tog",
+        "params": [
+          {
+            "value": 3
+          }
+        ]
+      },
+      "keyPositions": [
+        57,
+        20
+      ],
+      "layers": [
+        -1
+      ]
+    },
+    {
+      "name": "cb_tg_nav",
+      "description": "",
+      "binding": {
+        "value": "&tog",
+        "params": [
+          {
+            "value": 4
+          }
+        ]
+      },
+      "keyPositions": [
+        48,
+        15
+      ],
+      "layers": [
+        -1
+      ]
+    }
+  ]
+}
