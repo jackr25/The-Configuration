@@ -23,7 +23,7 @@ gaps:
   inner_gap: '10px'
   outer_gap:
     # Zebar bar is 26px tall, so 36px leaves a 10px gap below it.
-    top: '36px'
+    top: '15px'
     right: '10px'
     bottom: '10px'
     left: '10px'
