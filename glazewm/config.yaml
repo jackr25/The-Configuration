@@ -147,7 +147,7 @@ keybindings:
   # --- Launch ---
   - commands: ['shell-exec wt']
     bindings: ['lwin+lctrl+lalt+enter']
-  - commands: ['shell-exec msedge']   # swap for your browser (chrome, firefox...)
+  - commands: ['shell-exec "C:\Program Files\Zen Browser\zen.exe"']
     bindings: ['lwin+lctrl+lalt+lshift+enter']
   # Launcher: set PowerToys Run's activation shortcut to Win+Ctrl+Alt+Space.
   # The Go60's left-arrow+down+right combo sends exactly that.
