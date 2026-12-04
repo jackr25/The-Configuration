@@ -1,0 +1,69 @@
+;; Kanata config: Dell Pro Max Plus built-in keyboard
+;; Mirrors the Go60 / Q13 setup: Colemak in "firmware", WM key, Caps = Esc / Nav layer.
+;; Windows stays on US QWERTY. Use the kanata *wintercept* build so only the laptop
+;; keyboard is remapped; the Go60 and Q13 already send Colemak.
+
+(defcfg
+  ;; Only keys listed in defsrc are touched. The numpad, F-row, arrows, Home/End,
+  ;; Delete, Print Screen and the Copilot key are NOT listed, so they pass through unchanged.
+  process-unmapped-keys no
+
+  ;; STEP 1: run kanata_wintercept once with this list empty, press a key on the laptop
+  ;; keyboard, and copy the hwid it prints in the log into the quotes below.
+  ;; STEP 2: restart kanata (device settings are not live-reloaded).
+  ;; Until this is filled in, EVERY keyboard is remapped, including the Go60.
+  windows-interception-keyboard-hwids (
+    ;; "paste, laptop, keyboard, hwid, here"
+  )
+)
+
+;; Physical keys kanata handles (QWERTY names = physical positions)
+(defsrc
+  grv  1    2    3    4    5    6    7    8    9    0    min  eql  bspc
+  tab  q    w    e    r    t    y    u    i    o    p    lbrc rbrc bksl
+  caps a    s    d    f    g    h    j    k    l    scln apos ret
+  lsft z    x    c    v    b    n    m    comm .    /    rsft
+  lctl lmet lalt           spc            ralt rctl
+)
+
+(defalias
+  ;; Caps: tap = Esc, hold = Nav layer (same contents as the Q13 Fn layer)
+  cap (tap-hold-press 200 200 esc (layer-while-held nav))
+  ;; WM key (the Alt key left of Space, under your thumb):
+  ;; hold = Ctrl+Alt+Win for GlazeWM, tap = Win
+  wm  (tap-hold-press 200 200 lmet (multi lctl lalt lmet))
+  cmk (layer-switch colemak)
+  qwt (layer-switch qwerty)
+)
+
+;; Base: Colemak letters, WM on left Alt, Alt on Win, Backspace on right Alt
+(deflayer colemak
+  grv  1    2    3    4    5    6    7    8    9    0    min  eql  bspc
+  tab  q    w    f    p    g    j    l    u    y    scln lbrc rbrc bksl
+  @cap a    r    s    t    d    h    n    e    i    o    apos ret
+  lsft z    x    c    v    b    k    m    comm .    /    rsft
+  lctl lalt @wm            spc            bspc rctl
+)
+
+;; Nav: hold Caps. Arrows under U N E I (Colemak), like the Q13 Fn layer.
+;;   Number row 1-9 : move window to workspace 1-9 (WM+Shift+N; needs hyperenable)
+;;   Left hand       : Esc / prev tab / find / next tab / new tab; Alt Win Shift Ctrl; undo cut copy paste redo
+;;   Right hand      : PgUp Home Up End Del; PgDn Left Down Right Bspc; word-left, delete-word, word-right
+;;   `  = reload this config      ]  = Colemak      \  = plain QWERTY (for someone else typing)
+;;   '  = Caps Lock
+(deflayer nav
+  lrld C-A-M-S-1 C-A-M-S-2 C-A-M-S-3 C-A-M-S-4 C-A-M-S-5 C-A-M-S-6 C-A-M-S-7 C-A-M-S-8 C-A-M-S-9 _ _ _ _
+  _    esc  C-S-tab C-f C-tab C-t pgup home up   end  del  _    @cmk @qwt
+  _    lalt lmet lsft lctl _    pgdn lft  down rght bspc caps _
+  _    C-z  C-x  C-c  C-v  C-y  C-lft C-bspc C-rght _ _    _
+  _    _    _              _              _    _
+)
+
+;; Plain QWERTY passthrough. Caps still opens Nav, so Nav + ] brings Colemak back.
+(deflayer qwerty
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _
+  @cap _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _              _              _    _
+)

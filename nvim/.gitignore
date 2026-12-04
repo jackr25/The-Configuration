@@ -1,0 +1,12 @@
+tt.*
+.tests
+doc/tags
+debug
+.repro
+foo.*
+*.log
+data
+
+# Per-machine overrides (see lua/user/local.example.lua)
+lua/user/local.lua
+lua/plugins/local/
