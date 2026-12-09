@@ -27,6 +27,7 @@ WM key (Ctrl+Alt+Win), and Neovim (LazyVim) as the editor.
 Linux, WSL, macOS:
 
 ```sh
+./install_wsl.sh           # WSL/Ubuntu only: installs nvim and its tooling (--embedded adds gdb/openocd/cmake)
 ./install.sh               # links nvim and clangd configs
 ```
 
