@@ -13,7 +13,7 @@ LazyVim config shared by every machine (Windows, Linux, WSL, macOS). Needs Neovi
 | `lua/config/os/<os>.lua` | Options for one OS: `windows`, `macos`, `linux`, `wsl` |
 | `lua/config/keymaps.lua` | Arrow-key versions of hjkl binds, smart Enter between brackets |
 | `lua/config/autocmds.lua` | Extra autocmds |
-| `lua/plugins/*.lua` | Plugin specs, one file per area (`embedded.lua`, `dap-cortex.lua`) |
+| `lua/plugins/*.lua` | Plugin specs, one file per area (`embedded.lua`, `dap-cortex.lua`, `local-fim.lua`) |
 | `lua/user/platform.lua` | OS detection and path/executable helpers |
 | `lua/user/settings.lua` | Values that differ by machine, with per-OS defaults |
 | `lua/user/shell.lua` | Shell setup (Git Bash on Windows, `$SHELL` elsewhere, PowerShell if asked) |
@@ -45,6 +45,8 @@ Nothing machine-specific is committed. To change something on one computer:
 - **WSL**: `win32yank.exe` on PATH is the best clipboard; without it `clip.exe` + PowerShell is used.
 - **macOS**: set the terminal to send Option as Meta, or the `<A-Up>`/`<A-Down>` line moves won't fire
   (see `lua/config/os/macos.lua`).
+- **Local autocomplete** (`local-fim.lua`): on by default on macOS. Run `llama-server --fim-qwen-3b-default`.
+  Tab accepts, Shift+Tab accepts one line. Elsewhere set `local_fim = { enabled = true }` in `local.lua`.
 - **Cortex-M debugging** (`:DebugFlash`, `:DebugAttach`, `:DebugFlashAttach`, `:DebugStop`): needs
   `openocd` and a GDB 14+ with Python on PATH. The first of `arm-none-eabi-gdb-py`,
   `arm-none-eabi-gdb`, `gdb-multiarch` is used; override with `cortex.gdb`.

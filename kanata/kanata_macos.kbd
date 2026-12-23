@@ -1,0 +1,73 @@
+;; Kanata config: MacBook built-in keyboard (ANSI). macOS version of kanata.kbd.
+;; Mirrors the Go60 / Q13 setup: Colemak, WM key under the left thumb, Caps = Esc / Nav layer.
+;; Keep macOS on the "U.S." input source. Do not also pick Colemak in macOS.
+;;
+;; Bottom row, printed on the key -> what it does (same order as the Q13):
+;;   control   Ctrl
+;;   option    Option
+;;   command   WM: hold = Ctrl+Option+Cmd (AeroSpace), tap = sticky Cmd for the next key (like the Go60)
+;;   space     Space
+;;   command   Backspace
+;;   option    Cmd (hold it for app shortcuts)
+
+(defcfg
+  process-unmapped-keys no
+  ;; Only the built-in keyboard; the Go60 and Q13 already send Colemak.
+  ;; Check the name with: sudo kanata --list
+  macos-dev-names-include ("Apple Internal Keyboard / Trackpad")
+)
+
+(defsrc
+  f1   f2   f3   f4   f7   f8   f9   f10  f11  f12
+  grv  1    2    3    4    5    6    7    8    9    0    min  eql  bspc
+  tab  q    w    e    r    t    y    u    i    o    p    lbrc rbrc bksl
+  caps a    s    d    f    g    h    j    k    l    scln apos ret
+  lsft z    x    c    v    b    n    m    comm .    /    rsft
+  lctl lalt lmet           spc            rmet ralt
+)
+
+(defalias
+  ;; Caps: tap = Esc, hold = Nav layer
+  cap (tap-hold-press 200 200 esc (layer-while-held nav))
+  ;; WM: tap = sticky Cmd (tap WM, then C = Cmd+C), hold = Ctrl+Option+Cmd
+  wm  (tap-hold-press 200 200 (one-shot 2000 lmet) (multi lctl lalt lmet))
+  cmk (layer-switch colemak)
+  qwt (layer-switch qwerty)
+)
+
+;; Kanata takes over the whole built-in keyboard, so the printed media keys are set here.
+;; Real F-keys are on the Nav layer. F5 and F6 are left as they are.
+(deflayer colemak
+  brdn brup mctl sls  prev pp   next mute vold volu
+  grv  1    2    3    4    5    6    7    8    9    0    min  eql  bspc
+  tab  q    w    f    p    g    j    l    u    y    scln lbrc rbrc bksl
+  @cap a    r    s    t    d    h    n    e    i    o    apos ret
+  lsft z    x    c    v    b    k    m    comm .    /    rsft
+  lctl lalt @wm            spc            bspc rmet
+)
+
+;; Nav: hold Caps. Same positions as kanata.kbd, with Cmd / Option where macOS uses them.
+;;   F-row          : real F1-F4, F7-F12
+;;   Number row 1-9 : move window to workspace 1-9 (WM+Shift+N)
+;;   Left hand      : Esc / prev tab / find / next tab / new tab; Option Cmd Shift Ctrl; undo cut copy paste redo
+;;   Right hand     : PgUp Home Up End Del; PgDn Left Down Right Bspc; word-left, delete-word, word-right
+;;   `  = reload this config      ]  = Colemak      \  = plain QWERTY (for someone else typing)
+;;   '  = Caps Lock
+(deflayer nav
+  f1   f2   f3   f4   f7   f8   f9   f10  f11  f12
+  lrld C-A-M-S-1 C-A-M-S-2 C-A-M-S-3 C-A-M-S-4 C-A-M-S-5 C-A-M-S-6 C-A-M-S-7 C-A-M-S-8 C-A-M-S-9 _ _ _ _
+  _    esc  C-S-tab M-f C-tab M-t pgup home up   end  del  _    @cmk @qwt
+  _    lalt lmet lsft lctl _    pgdn lft  down rght bspc caps _
+  _    M-z  M-x  M-c  M-v  M-S-z A-lft A-bspc A-rght _ _  _
+  _    _    _              _              _    _
+)
+
+;; Plain Mac QWERTY with normal Cmd / Option. Caps still opens Nav, so Nav + ] brings Colemak back.
+(deflayer qwerty
+  brdn brup mctl sls  prev pp   next mute vold volu
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _
+  @cap _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _              _              _    _
+)

@@ -27,6 +27,9 @@ esac
 
 link nvim "$XDG_CONFIG_HOME/nvim"
 link clangd/config.yaml "$CLANGD_DIR/config.yaml"
+if [ "$(uname -s)" = Darwin ]; then
+  link aerospace/aerospace.toml "$XDG_CONFIG_HOME/aerospace/aerospace.toml"
+fi
 
 cat <<'MSG'
 

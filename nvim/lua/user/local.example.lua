@@ -7,6 +7,8 @@ return {
   -- shell = "/usr/bin/zsh",       -- any POSIX shell
   -- shell = "pwsh",               -- PowerShell 7
 
+  -- local_fim = { enabled = true },   -- autocomplete from a local llama.cpp server (on by default on macOS)
+
   -- cortex = {
   --   gdb = { "C:/Arm/bin/arm-none-eabi-gdb-py.exe" },   -- list or single string
   --   gdb_python_home = "C:/Python38",

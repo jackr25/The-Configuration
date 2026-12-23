@@ -17,6 +17,12 @@ local defaults = {
   -- Any other string = path or name of a POSIX shell.
   shell = nil,
 
+  -- Local autocomplete from a llama.cpp server (lua/plugins/local-fim.lua).
+  local_fim = {
+    enabled = false,
+    endpoint = "http://127.0.0.1:8012/infill",
+  },
+
   -- Cortex-M debugging (lua/plugins/dap-cortex.lua).
   cortex = {
     -- GDB with the DAP interpreter (GDB 14+, built with Python). First one on PATH wins.
@@ -39,7 +45,9 @@ local os_defaults = {
         and platform.path(vim.env.LOCALAPPDATA, "Programs", "Python", "Python38"),
     },
   },
-  macos = {},
+  macos = {
+    local_fim = { enabled = true },
+  },
   linux = {},
   wsl = {},
 }
