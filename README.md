@@ -20,7 +20,7 @@ WM key (Ctrl+Alt+Win), and Neovim (LazyVim) as the editor.
 | `clangd/config.yaml` | `%LOCALAPPDATA%\clangd\config.yaml`, `~/.config/clangd/` (Linux), `~/Library/Preferences/clangd/` (macOS) | Strips GCC-only flags clangd rejects |
 | `kanata/kanata.kbd` | next to `kanata_windows_wintercept_x64.exe` | Laptop built-in keyboard only: Colemak, Caps = Esc/Nav, WM on left Alt |
 | `keyboards/go60-colemak-wm.json` | MoErgo Layout Editor | Go60 layout (import + flash) |
-| `keyboards/q13-colemak-wm.json` | Keychron Launcher | Q13 Ultra layout (Mac/Win switch = Omarchy/Windows) |
+| `keyboards/q13-colemak-wm.json` | Keychron Launcher | Q13 Ultra layout (Mac/Win switch = macOS/Windows; both send the same WM binds) |
 
 ## Setup
 
